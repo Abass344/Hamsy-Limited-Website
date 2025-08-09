@@ -1,0 +1,1182 @@
+/* Basic CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
+
+header {
+    background-color: white;
+    color: #2E7D32;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #E8F5E8;
+    box-shadow: 0 2px 8px rgba(46, 125, 50, 0.1);
+    overflow: hidden;
+}
+
+header h1 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    word-wrap: break-word;
+    hyphens: auto;
+}
+
+.tagline {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin: 0.5rem 0;
+    opacity: 0.9;
+    line-height: 1.4;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+/* Sticky Navigation Bar Styles */
+.sticky-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(76, 175, 80, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.sticky-navbar.scrolled {
+    background-color: rgba(76, 175, 80, 0.98);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.brand-text {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.nav-links a:hover::before {
+    left: 100%;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Add padding to body to account for fixed navbar */
+body {
+    padding-top: 70px;
+}
+
+/* Hamburger Menu Styles */
+.hamburger-menu {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 2rem;
+    height: 2rem;
+}
+
+.hamburger-menu .line {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    margin: 2px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger-menu.active .line:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger-menu.active .line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active .line:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Navigation Menu Styles */
+.main-nav {
+    margin-top: 1rem;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav li {
+    display: inline;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.main-nav a:active {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.main-nav a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-bottom: 2px solid white;
+}
+
+/* Mobile responsive menu */
+@media (max-width: 768px) {
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .main-nav a {
+        padding: 0.75rem;
+        text-align: center;
+    }
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    width: 100%;
+}
+
+/* Image styling */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 800px;
+    display: block;
+    margin: 2rem auto;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.gallery img {
+    width: 100%;
+    object-fit: cover;
+    height: 200px;
+}
+
+/* Section Styling */
+section {
+    margin: clamp(2rem, 5vw, 3rem) 0;
+    padding: clamp(1.5rem, 4vw, 2rem) 0;
+    border-bottom: 1px solid #eee;
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+section h2 {
+    color: #4CAF50;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    line-height: 1.3;
+    word-wrap: break-word;
+}
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    margin: clamp(1.5rem, 3vw, 2rem) 0;
+}
+
+.service-item {
+    text-align: center;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.service-item img {
+    width: clamp(60px, 15vw, 100px);
+    height: clamp(60px, 15vw, 100px);
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+}
+
+.service-item h3 {
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.3;
+}
+
+.service-item p {
+    color: #666;
+    font-size: clamp(0.85rem, 2vw, 0.9rem);
+    line-height: 1.5;
+}
+
+/* Contact Section */
+.contact-info {
+    background-color: #f9f9f9;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.contact-info p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Header tagline styling moved above */
+
+/* Hero section styling */
+.hero-text {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    line-height: clamp(1.5, 1.8, 2);
+    text-align: center;
+    margin: clamp(1rem, 3vw, 1.5rem) auto;
+    max-width: min(800px, 90vw);
+    color: #555;
+    padding: 0 1rem;
+    word-wrap: break-word;
+}
+
+/* Section intro text */
+.section-intro {
+    text-align: center;
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    color: #666;
+    margin-bottom: clamp(1.5rem, 4vw, 2rem);
+    max-width: min(600px, 85vw);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1rem;
+    line-height: 1.6;
+}
+
+/* About section grid */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    margin: clamp(1.5rem, 3vw, 2rem) 0;
+}
+
+.about-card {
+    background: #f9f9f9;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border-radius: 8px;
+    border-left: 4px solid #4CAF50;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.about-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.about-card h3 {
+    color: #4CAF50;
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.3;
+}
+
+.about-card ul {
+    margin: clamp(0.5rem, 2vw, 1rem) 0;
+    padding-left: clamp(1rem, 3vw, 1.5rem);
+}
+
+.about-card li {
+    margin: clamp(0.25rem, 1vw, 0.5rem) 0;
+    color: #555;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.5;
+}
+
+.about-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+/* Portfolio items */
+.portfolio-item {
+    text-align: center;
+    width: 100%;
+}
+
+.portfolio-item h3 {
+    margin: clamp(0.5rem, 2vw, 1rem) 0 clamp(0.25rem, 1vw, 0.5rem) 0;
+    color: #4CAF50;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.3;
+}
+
+.portfolio-item p {
+    color: #666;
+    font-style: italic;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    line-height: 1.5;
+}
+
+/* Gallery responsive improvements */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin: clamp(1.5rem, 3vw, 2rem) 0;
+}
+
+.gallery img {
+    width: 100%;
+    object-fit: cover;
+    height: clamp(180px, 25vw, 200px);
+    border-radius: 8px;
+}
+
+/* Contact section improvements */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    margin: clamp(1.5rem, 3vw, 2rem) 0;
+}
+
+.contact-item {
+    background: #f9f9f9;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.contact-item:hover {
+    background: #4CAF50;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.contact-item h3 {
+    color: #4CAF50;
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.3;
+}
+
+.contact-item:hover h3 {
+    color: white;
+}
+
+.contact-item p {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.5;
+}
+
+.cta-section {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    padding: clamp(1rem, 4vw, 2rem);
+    border-radius: 8px;
+    text-align: center;
+    width: 100%;
+}
+
+.cta-section h3 {
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    color: white;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.3;
+}
+
+.cta-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cta-section li {
+    margin: clamp(0.5rem, 2vw, 0.8rem) 0;
+    padding: clamp(0.4rem, 1.5vw, 0.5rem);
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    line-height: 1.4;
+}
+
+.cta-section li:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(5px);
+}
+
+.social-section {
+    text-align: center;
+    margin-top: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: #f0f8f0;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.social-section h3 {
+    color: #4CAF50;
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.3;
+}
+
+.social-section p {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.5;
+}
+
+/* Mobile responsive navigation for sticky navbar */
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    .navbar-container {
+        padding: 0.5rem 1rem;
+        flex-wrap: wrap;
+        position: relative;
+    }
+    
+    .hamburger-menu {
+        display: flex;
+        order: 2;
+        margin: 0;
+        z-index: 1002;
+    }
+    
+    .navbar-brand {
+        order: 1;
+        flex: 1;
+        font-size: 1.2rem;
+    }
+    
+    .nav-links {
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgba(76, 175, 80, 0.98);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 0;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .nav-links.active {
+        max-height: 300px;
+    }
+    
+    .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+    
+    .nav-links a {
+        display: block;
+        padding: 1rem;
+        border-radius: 0;
+        text-align: center;
+        width: 100%;
+        font-size: 1rem;
+    }
+    
+    .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        transform: none;
+    }
+    
+    .nav-links a::before {
+        display: none;
+    }
+}
+
+/* Enhanced Mobile and Tablet Responsiveness */
+
+/* Extra Large Screens (1200px and up) */
+@media (min-width: 1200px) {
+    header {
+        padding: 2rem 1rem;
+    }
+    
+    header h1 {
+        font-size: 3rem;
+    }
+    
+    .tagline {
+        font-size: 1.5rem;
+    }
+}
+
+/* Large desktops (1024px to 1199px) */
+@media (max-width: 1199px) and (min-width: 1024px) {
+    header {
+        padding: 1.75rem 1rem;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .tagline {
+        font-size: 1.3rem;
+    }
+}
+
+/* Large tablets and small desktops (768px to 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    header {
+        padding: 1.5rem 1rem;
+        margin-bottom: 18px;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .tagline {
+        font-size: 1.2rem;
+    }
+    
+    main {
+        padding: 1.5rem;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .hero-image {
+        max-width: 700px;
+    }
+}
+
+/* Tablets (768px and down) */
+@media (max-width: 768px) {
+    /* Header improvements */
+    header {
+        padding: 1.25rem 1rem;
+        position: relative;
+        background-color: white;
+        color: #2E7D32;
+    }
+    
+    .tagline {
+        font-size: 1rem;
+        margin: 0.5rem 0 1rem 0;
+        color: #2E7D32;
+    }
+    
+    /* Sticky navbar mobile styles */
+    .navbar-container {
+        padding: 0.5rem 1rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    /* Hide nav links on mobile */
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background-color: rgba(76, 175, 80, 0.98);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+    
+    .nav-links a {
+        display: block;
+        padding: 1rem 2rem;
+        border-radius: 0;
+        width: 100%;
+        font-size: 1.1rem;
+    }
+    
+    .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        transform: none;
+    }
+    
+    /* Show hamburger menu on mobile */
+    .hamburger-menu {
+        display: flex;
+        position: relative;
+        margin: 0;
+        z-index: 1001;
+    }
+    
+    /* Hide navigation by default on mobile */
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #4CAF50;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+    
+    .main-nav.active {
+        display: block;
+        animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Navigation menu stack vertically */
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        padding: 1rem 0;
+    }
+    
+    .main-nav a {
+        padding: 0.75rem 1rem;
+        text-align: center;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        display: block;
+    }
+    
+    .main-nav li:last-child a {
+        border-bottom: none;
+    }
+    
+    /* Main content */
+    main {
+        padding: 1rem;
+    }
+    
+    /* Hero section */
+    .hero-text {
+        font-size: 1.1rem;
+        padding: 0 0.5rem;
+        line-height: 1.6;
+    }
+    
+    .hero-image {
+        max-width: 100%;
+        margin: 1.5rem auto;
+    }
+    
+    /* Section spacing */
+    section {
+        margin: 2rem 0;
+        padding: 1.5rem 0;
+    }
+    
+    section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    /* About section - single column */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .about-card {
+        padding: 1.25rem;
+    }
+    
+    /* Services - single column on mobile */
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .service-item {
+        padding: 1.25rem;
+    }
+    
+    .service-item img {
+        width: 80px;
+        height: 80px;
+    }
+    
+    /* Gallery improvements */
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .gallery img {
+        height: 250px;
+    }
+    
+    /* Contact section */
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .contact-item {
+        padding: 1.25rem;
+    }
+    
+    .cta-section {
+        padding: 1.5rem;
+    }
+    
+    /* Section intro text */
+    .section-intro {
+        font-size: 1rem;
+        padding: 0 0.5rem;
+    }
+}
+
+/* Small tablets and large phones (600px and down) */
+@media (max-width: 600px) {
+    /* Header */
+    header {
+        padding: 1rem 0.5rem;
+        width: 100%;
+        max-width: 100vw;
+        box-sizing: border-box;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .tagline {
+        font-size: 0.9rem;
+    }
+    
+    /* Strict navbar width control */
+    .sticky-navbar {
+        width: 100%;
+        max-width: 100vw;
+        left: 0;
+        right: 0;
+    }
+    
+    .navbar-container {
+        padding: 0.5rem 0.75rem;
+        max-width: none;
+        width: 100%;
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: calc(100vw - 80px);
+    }
+    
+    /* Navigation */
+    .main-nav ul {
+        gap: 0.25rem;
+    }
+    
+    .main-nav a {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Content */
+    main {
+        padding: 0.75rem;
+        width: 100%;
+        max-width: 100vw;
+        box-sizing: border-box;
+    }
+    
+    section h2 {
+        font-size: 1.6rem;
+    }
+    
+    .hero-text {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    
+    /* Cards */
+    .about-card, .service-item, .contact-item {
+        padding: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .about-card h3, .service-item h3 {
+        font-size: 1.1rem;
+    }
+    
+    /* Service items */
+    .service-item img {
+        width: 70px;
+        height: 70px;
+    }
+    
+    /* CTA section */
+    .cta-section {
+        padding: 1.25rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .cta-section li {
+        font-size: 0.9rem;
+        padding: 0.4rem;
+    }
+}
+
+/* Mobile phones (480px and down) */
+@media (max-width: 480px) {
+    /* Header */
+    header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .tagline {
+        font-size: 0.85rem;
+    }
+    
+    /* Navigation - even more compact */
+    .main-nav a {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.85rem;
+    }
+    
+    /* Content */
+    main {
+        padding: 0.5rem;
+    }
+    
+    section {
+        margin: 1.5rem 0;
+        padding: 1rem 0;
+    }
+    
+    section h2 {
+        font-size: 1.4rem;
+    }
+    
+    .hero-text {
+        font-size: 0.95rem;
+    }
+    
+    /* Cards - more compact */
+    .about-card, .service-item, .contact-item {
+        padding: 0.75rem;
+    }
+    
+    .about-card h3 {
+        font-size: 1rem;
+    }
+    
+    .service-item img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    /* Contact section */
+    .cta-section {
+        padding: 1rem;
+    }
+    
+    .social-section {
+        padding: 1rem;
+    }
+    
+    /* Footer */
+    footer {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Very small screens (360px and down) */
+@media (max-width: 360px) {
+    header {
+        padding: 0.75rem 0.25rem;
+    }
+    
+    header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .tagline {
+        font-size: 0.8rem;
+    }
+    
+    /* Ultra-compact navbar */
+    .navbar-container {
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+        max-width: calc(100vw - 60px);
+    }
+    
+    .hamburger-menu {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    
+    .hamburger-menu .line {
+        height: 2px;
+    }
+    
+    .main-nav a {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Ultra-compact content */
+    main {
+        padding: 0.25rem;
+    }
+    
+    section {
+        margin: 1rem 0;
+        padding: 0.75rem 0;
+    }
+    
+    section h2 {
+        font-size: 1.3rem;
+    }
+    
+    .hero-text {
+        font-size: 0.9rem;
+        padding: 0 0.25rem;
+    }
+    
+    .about-card, .service-item, .contact-item {
+        padding: 0.5rem;
+    }
+    
+    .service-item img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .cta-section {
+        padding: 0.75rem;
+    }
+    
+    .social-section {
+        padding: 0.75rem;
+    }
+}
+
+/* Extra small screens (320px and down) */
+@media (max-width: 320px) {
+    .navbar-container {
+        padding: 0.25rem 0.25rem;
+    }
+    
+    .navbar-brand {
+        font-size: 0.9rem;
+        max-width: calc(100vw - 50px);
+    }
+    
+    main {
+        padding: 0.25rem;
+    }
+    
+    .about-card, .service-item, .contact-item {
+        padding: 0.5rem;
+    }
+    
+    .cta-section, .social-section {
+        padding: 0.5rem;
+    }
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
